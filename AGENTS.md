@@ -1,10 +1,8 @@
 # own-stack
 
-> Inherits `~/dev/hyperdrift/AGENTS.md`.
-
 ## Role
 
-own-stack is the reference implementation of the HD UI Stack Standard (`.claude/rules/ui-stack.md`): Waku as a thin React Server Components shell, guarded typed server functions, pure semantic CSS, owned passkeys on the platform's own primitives (WebCrypto, no auth library), and WebMCP tools by default. Live demo: https://own-stack.hyperdrift.io (port 3010). The `own-your-stack-*` articles in `apps/hyper-drift/content/blog/` explain it.
+own-stack is the reference implementation of the HD UI Stack Standard (`.claude/rules/ui-stack.md`): Waku as a thin React Server Components shell, guarded typed server functions, pure semantic CSS, owned passkeys on the platform's own primitives (WebCrypto, no auth library), and WebMCP tools by default. Live demo: https://own-stack.hyperdrift.io. The `own-your-stack-*` articles in `apps/hyper-drift/content/blog/` explain it.
 
 Changes here change the pattern other apps copy. Keep every claim in `README.md` true of the code, and keep the stack small — the README counts five production dependencies, all for rendering, and says what each is for, so add none without explicit approval.
 
@@ -32,17 +30,9 @@ The UI colour-codes execution boundaries: cyan runs on the server, amber marks a
 - **SSE for push, `<Suspense>` for slow.** A new SSE path goes into `sse_paths` and needs `make nginx app=own-stack`.
 - QA for these layers: `curl -N` on `/feed` and `/api/events`, and `await document.modelContext.getTools()` in Chrome 149+ with `chrome://flags/#enable-webmcp-testing` (headless: `--enable-features=WebMCPTesting`).
 
-## Commands
+## Package manager
 
-```bash
-npm run dev                    # http://localhost:3000
-npm run build && npm start     # production build, served on PORT/HOST
-npm run type-check             # tsc --noEmit
-npm test                       # passkey checks, node --test
-npm run typegen                # waku router typegen
-```
-
-npm only (`package-lock.json`). Apps scaffolded from here inherit it, so no other lockfile.
+npm (`package-lock.json`). Apps scaffolded from here inherit it, so they carry no other lockfile.
 
 ## Auth
 
