@@ -8,20 +8,9 @@ Changes here change the pattern other apps copy. Keep every claim in `README.md`
 
 ## Routes
 
-| Route | Demonstrates |
-|-------|--------------|
-| `/` | Static (SSG) page with one client island |
-| `/feed` | Dynamic (SSR) page awaiting a typed server function — no API route. `<FeedArchive>` is slow on purpose behind `<Suspense>`, so streaming is visible |
-| `/guestbook` | Typed server action (mutation); the form is the declarative WebMCP tool `sign_guestbook` |
-| `/search` | Client island calling a server function directly; `agent-tools.tsx` registers the imperative WebMCP tool `search_feed` on the same function |
-| `/layers` | Explains the agent-ready and network layers; `live-wire.tsx` listens to the SSE endpoint |
-| `/api/events` | SSE handler at `src/pages/_api/api/events.ts`: `hello` on connect, `signed` per guestbook entry, `: beat` every 25s, torn down on abort. Listed in `sse_paths` in `infra/group_vars/apps.yml` |
-| `/dashboard` | Passkey sign-in. Dynamic: `getSession()` reads the cookie on the server before render; `passkey-sign-in.tsx` is the only island; `sign-out.tsx` calls the `signOut` server function |
-| `/account` | Protected page: `requireSession()` redirects to `/dashboard` before anything streams. Shows what the store holds for the visitor |
-| `/health` | Liveness probe at `src/pages/_api/health.ts`; `make check-launch-readiness` requires it |
-| `/api/auth/*` | `auth.handleAuth` (`src/lib/auth.ts`) at `src/pages/_api/api/auth/[...route].ts`: `passkey/register`, `passkey/verify-registration`, `passkey/authenticate`, `passkey/verify-authentication`, `sign-out` (all POST) |
+What each route demonstrates: [README](README.md#what-it-demonstrates). `/api/events` (`src/pages/_api/api/events.ts`) sends `hello` on connect, `signed` per guestbook entry and `: beat` every 25s, and tears down on abort. `/health` (`src/pages/_api/health.ts`) is what `make check-launch-readiness` requires.
 
-The UI colour-codes execution boundaries: cyan runs on the server, amber marks a `'use client'` island. New surfaces carry that in `data-runtime="server|client"` and style from the attribute; the older pages still use a few classes (`.island`, `.stamp`, `.log`) — migrate the whole stylesheet in one pass, not piecemeal.
+New surfaces carry the execution boundary in `data-runtime="server|client"` and style from the attribute; the older pages still use a few classes (`.island`, `.stamp`, `.log`) — migrate the whole stylesheet in one pass, not piecemeal.
 
 ## Rules this reference sets
 
@@ -29,10 +18,6 @@ The UI colour-codes execution boundaries: cyan runs on the server, amber marks a
 - **A WebMCP tool calls the function the button calls.** Declarative attributes are typed in `src/global.d.ts` (a module, which is why `*.css` lives in `src/css.d.ts`); the imperative API is typed in `types/webmcp.d.ts`. No runtime package.
 - **SSE for push, `<Suspense>` for slow.** A new SSE path goes into `sse_paths` and needs `make nginx app=own-stack`.
 - QA for these layers: `curl -N` on `/feed` and `/api/events`, and `await document.modelContext.getTools()` in Chrome 149+ with `chrome://flags/#enable-webmcp-testing` (headless: `--enable-features=WebMCPTesting`).
-
-## Package manager
-
-npm (`package-lock.json`). Apps scaffolded from here inherit it, so they carry no other lockfile.
 
 ## Auth
 
@@ -49,6 +34,6 @@ Owned passkeys with no auth library. The founder validated it on 2026-09-30 and 
 
 ## Version pin
 
-`waku` pinned exactly to `1.0.0-rc.3`, React `~19.3.0`. Bump here first, then greenlife, stillness, together, wakejam and unanswered; keep the pin exact. Verdict: `meta/TOOLING.md`.
+Pin `waku` exactly. Bump it and React here first, then greenlife, stillness, together, wakejam and unanswered. Verdict: `meta/TOOLING.md`.
 
 `.nvmrc` (22) and `devEngines` match production; reasons in `meta/TOOLING.md` → Node. From an agent, run `fnm exec -- npm run dev`.
